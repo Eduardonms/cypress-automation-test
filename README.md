@@ -1,65 +1,66 @@
 # ![RealWorld Example App](logo.png)
 
-> **React / Vite + SWC / Express.js / Sequelize / PostgreSQL codebase containing real world examples (CRUD, auth, advanced patterns, etc) that adheres to the [RealWorld](https://realworld.io/) spec and API.**
+> **Base de código em React / Vite + SWC / Express.js / Sequelize / PostgreSQL contendo exemplos do mundo real (CRUD, autenticação, padrões avançados etc.) e seguindo a especificação e a API do [RealWorld](https://realworld.io/).**
 
-This codebase was created to demonstrate a fully fledged fullstack application built with **React / Vite + SWC / Express.js / Sequelize / PostgreSQL** including CRUD operations, authentication, routing, pagination, and more.
+Este projeto foi criado para demonstrar uma aplicação full stack completa desenvolvida com **React / Vite + SWC / Express.js / Sequelize / PostgreSQL**, incluindo operações CRUD, autenticação, roteamento, paginação e muito mais.
 
-**[Demo app](https://conduit-realworld-example-app.fly.dev/)&nbsp;&nbsp;|&nbsp;&nbsp;[With Create React App](https://github.com/TonyMckes/conduit-realworld-example-app/tree/create-react-app)&nbsp;&nbsp;|&nbsp;&nbsp;[Other RealWorld Example Apps](https://codebase.show/projects/realworld?category=fullstack)**
+**[Aplicação de demonstração](https://conduit-realworld-example-app.fly.dev/)&nbsp;&nbsp;|&nbsp;&nbsp;[Com Create React App](https://github.com/TonyMckes/conduit-realworld-example-app/tree/create-react-app)&nbsp;&nbsp;|&nbsp;&nbsp;[Outros exemplos do RealWorld](https://codebase.show/projects/realworld?category=fullstack)**
 
-> For more information on how to this works with other frontends/backends, head over to the [RealWorld](https://github.com/gothinkster/realworld) repo.
+> Para mais informações sobre como este projeto funciona com outros frontends/backends, visite o repositório [RealWorld](https://github.com/gothinkster/realworld).
 
 ---
 
-## Getting Started
+## Primeiros passos
 
-These instructions will help you install and run the project on your local machine for development and testing.
+Estas instruções ajudarão você a instalar e executar o projeto em seu computador para desenvolvimento e testes.
 
-### Prerequisites
+### Pré-requisitos
 
-Before you run the project, make sure that you have the following tools and software installed on your computer:
+Antes de executar o projeto, certifique-se de que as seguintes ferramentas e softwares estejam instalados em seu computador:
 
-- Text editor/IDE (e.g., VS Code, Sublime Text, Atom)
+- Editor de texto/IDE (por exemplo, VS Code, Sublime Text ou Atom)
 - [Git](https://git-scm.com/downloads)
 - [Node.js](https://nodejs.org/en/download/) `v18.11.0+`
-- [NPM](https://www.npmjs.com/) (usually included with Node.js)
-- SQL database
+- [NPM](https://www.npmjs.com/) (geralmente incluído no Node.js)
+- Banco de dados SQL
+- (Opcional) [Docker](https://www.docker.com/products/docker-desktop/) para executar o PostgreSQL em um contêiner
 
-### Installation
+### Instalação
 
-To install the project on your computer, follow these steps:
+Para instalar o projeto em seu computador, siga estas etapas:
 
-1. Clone the repository to your local machine.
+1. Clone o repositório em sua máquina local.
 
    ```bash
    git clone https://github.com/TonyMckes/conduit-realworld-example-app.git
    ```
 
-2. Navigate to the project directory.
+2. Acesse o diretório do projeto.
 
    ```bash
    cd conduit-realworld-example-app
    ```
 
-3. Install project dependencies by running the command:
+3. Instale as dependências do projeto executando o comando:
 
    ```bash
    npm install
    ```
 
-### Configuration
+### Configuração
 
-1. Create a `.env` file in the root directory of the project
-2. Add the required environment variables as specified in the [`.env.example`](backend/.env.example) file
-3. (Optional) update the Sequelize configuration parameters in the [`config.js`](backend/config/config.js) file
-4. If you are **not** using PostgreSQL, you may also have to install the driver for your database:
+1. Crie um arquivo `.env` na raiz do projeto.
+2. Adicione as variáveis de ambiente necessárias conforme especificado no arquivo [`.env.example`](backend/.env.example).
+3. (Opcional) Atualize os parâmetros de configuração do Sequelize no arquivo [`config.js`](backend/config/config.js).
+4. Se você **não** estiver usando PostgreSQL, talvez também precise instalar o driver correspondente ao seu banco de dados:
 
    <details>
-   <summary>Use one of the following commands to install:</summary><br/>
+   <summary>Use um dos seguintes comandos para instalar:</summary><br/>
 
-   > Note: `-w backend` option is used to install it in the backend [`package.json`](backend/package.json).
+   > Observação: a opção `-w backend` é usada para instalar o pacote no [`package.json`](backend/package.json) do backend.
 
    ```bash
-   npm install -w backend pg pg-hstore  # Postgres (already installed)
+   npm install -w backend pg pg-hstore  # Postgres (já instalado)
    npm install -w backend mysql2
    npm install -w backend mariadb
    npm install -w backend sqlite3
@@ -67,15 +68,15 @@ To install the project on your computer, follow these steps:
    npm install -w backend oracledb      # Oracle Database
    ```
 
-   > :information_source: Visit [Sequelize - Installing](https://sequelize.org/docs/v6/getting-started/#installing) for more infomation.
+   > :information_source: Consulte [Sequelize - Instalação](https://sequelize.org/docs/v6/getting-started/#installing) para obter mais informações.
 
    ***
 
    </details>
 
-5. Create database specified by configuration by executing
+5. Crie o banco de dados especificado na configuração executando:
 
-   > :warning: Please, make sure you have already created a superuser for your database.
+   > :warning: Certifique-se de que você já criou um superusuário para o banco de dados.
 
    ```bash
    npm run sqlz -- db:create
@@ -85,54 +86,137 @@ To install the project on your computer, follow these steps:
    npm run sqlz -- db:migrate
    ```
 
-   > :information_source: The command `npm run sqlz` is an alias for `npx -w backend sequelize-cli`.  
-   > Execute `npm run sqlz -- --help` to see more of `sequelize-cli` commands availables.
+   > :information_source: O comando `npm run sqlz` é um apelido para `npx -w backend sequelize-cli`.
+   > Execute `npm run sqlz -- --help` para ver mais comandos disponíveis do `sequelize-cli`.
 
-6. Optionally you can run the following command to populate your database with some dummy data:
+6. Opcionalmente, você pode executar o comando a seguir para preencher o banco de dados com dados fictícios:
 
    ```bash
    npm run sqlz -- db:seed:all
    ```
 
-### Usage
+#### Opção: executar PostgreSQL com Docker
 
-#### Development Server
+Como alternativa ao PostgreSQL instalado diretamente no computador, você pode iniciar um contêiner Docker:
 
-To run the project, follow these steps:
+```bash
+docker run --name conduit-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 -d postgres:16
+```
 
-1. Start the development server by executing the command:
+Para parar e remover o contêiner posteriormente:
+
+```bash
+docker stop conduit-postgres
+docker rm conduit-postgres
+```
+
+Quando o contêiner estiver ativo, configure o PostgreSQL no arquivo `.env` do backend com os seguintes valores de exemplo:
+
+```dotenv
+DEV_DB_USERNAME=postgres
+DEV_DB_PASSWORD=postgres
+DEV_DB_NAME=database_development
+DEV_DB_HOSTNAME=127.0.0.1
+DEV_DB_DIALECT=postgres
+DEV_DB_LOGGING=true
+
+TEST_DB_USERNAME=postgres
+TEST_DB_PASSWORD=postgres
+TEST_DB_NAME=database_testing
+TEST_DB_HOSTNAME=127.0.0.1
+TEST_DB_DIALECT=postgres
+TEST_DB_LOGGING=true
+```
+
+Em seguida, execute a criação e migração dos bancos normalmente:
+
+```bash
+npm run sqlz -- db:create
+npm run sqlz -- db:migrate
+```
+
+### Uso
+
+#### Servidor de desenvolvimento
+
+Para executar o projeto, siga estas etapas:
+
+1. Na raiz do projeto, inicie o frontend e o backend juntos:
 
    ```bash
    npm run dev
    ```
 
-2. Open a web browser and navigate to:
-   - Home page should be available at [`http://localhost:3000/`](http://localhost:3000).
-   - API endpoints should be available at [`http://localhost:3001/api`](http://localhost:3001/api).
+   Para iniciar cada parte separadamente, abra dois terminais na raiz do projeto:
 
-#### Running Tests
+   - No primeiro terminal, inicie o backend:
 
-To run tests, simply run the following command:
+     ```bash
+     npm run dev -w backend
+     ```
+
+   - No segundo terminal, inicie o frontend:
+
+     ```bash
+     npm run dev -w frontend
+     ```
+
+2. Com os servidores em execução, abra um navegador e acesse:
+   - A página inicial estará disponível em [`http://localhost:3000/`](http://localhost:3000).
+   - Os endpoints da API estarão disponíveis em [`http://localhost:3001/api`](http://localhost:3001/api).
+
+#### Executando os testes
+
+Para executar os testes unitários, use o seguinte comando na raiz do projeto:
 
 ```bash
 npm run test
 ```
 
-#### Production
+#### Executando os testes E2E com Cypress
 
-The following command will build the production version of the app:
+Os testes E2E e os comandos do Cypress ficam na pasta `testAutomation`. Instale as dependências e execute os comandos a partir dessa pasta:
+
+```bash
+cd testAutomation
+npm install
+```
+
+- Para abrir o Cypress com a configuração local:
+
+  ```bash
+  npm run run:e2e:local
+  ```
+
+- Para abrir o Cypress com a configuração de produção:
+
+  ```bash
+  npm run open:e2e:prod
+  ```
+
+- Para executar os testes de produção no terminal:
+
+  ```bash
+  npm run run:e2e:prod
+  ```
+
+Para os testes locais, inicie também o frontend e o backend, conforme as instruções acima. A configuração local está em [`cypress_dev.config.js`](testAutomation/cypress_dev.config.js); ela precisa definir `baseUrl` como `http://localhost:3000` para que os testes que usam caminhos relativos acessem a aplicação local. Os testes ficam em [`testAutomation/cypress/e2e/`](testAutomation/cypress/e2e/).
+
+#### Produção
+
+O comando a seguir cria a versão de produção da aplicação:
 
 ```bash
 npm run start
 ```
 
-## License
+## Licença
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para obter detalhes.
 
-## Acknowledgments
+## Agradecimentos
 
 - [RealWorld](https://realworld.io/)
 - [RealWorld (GitHub)](https://github.com/gothinkster/realworld)
 - [CodebaseShow](https://codebase.show/)
-- [How to write a Good readme](https://bulldogjob.com/news/449-how-to-write-a-good-readme-for-your-github-project)
+- [Como escrever um bom README](https://bulldogjob.com/news/449-how-to-write-a-good-readme-for-your-github-project)
