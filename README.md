@@ -47,123 +47,84 @@ Para instalar o projeto em seu computador, siga estas etapas:
    npm install
    ```
 
-### Configuração
+### Configuração do banco de dados
 
-1. Crie um arquivo `.env` na raiz do projeto.
-2. Adicione as variáveis de ambiente necessárias conforme especificado no arquivo [`.env.example`](backend/.env.example).
-3. (Opcional) Atualize os parâmetros de configuração do Sequelize no arquivo [`config.js`](backend/config/config.js).
-4. Se você **não** estiver usando PostgreSQL, talvez também precise instalar o driver correspondente ao seu banco de dados:
+O backend usa PostgreSQL. Você pode executá-lo instalado diretamente no computador ou em um contêiner Docker. O driver do PostgreSQL já está incluído nas dependências do projeto.
 
-   <details>
-   <summary>Use um dos seguintes comandos para instalar:</summary><br/>
-
-   > Observação: a opção `-w backend` é usada para instalar o pacote no [`package.json`](backend/package.json) do backend.
-
-   ```bash
-   npm install -w backend pg pg-hstore  # Postgres (já instalado)
-   npm install -w backend mysql2
-   npm install -w backend mariadb
-   npm install -w backend sqlite3
-   npm install -w backend tedious       # Microsoft SQL Server
-   npm install -w backend oracledb      # Oracle Database
-   ```
-
-   > :information_source: Consulte [Sequelize - Instalação](https://sequelize.org/docs/v6/getting-started/#installing) para obter mais informações.
-
-   ***
-
-   </details>
-
-5. Crie o banco de dados especificado na configuração executando:
-
-   > :warning: Certifique-se de que você já criou um superusuário para o banco de dados.
-
-   ```bash
-   npm run sqlz -- db:create
-   ```
-
-   ```bash
-   npm run sqlz -- db:migrate
-   ```
-
-   > :information_source: O comando `npm run sqlz` é um apelido para `npx -w backend sequelize-cli`.
-   > Execute `npm run sqlz -- --help` para ver mais comandos disponíveis do `sequelize-cli`.
-
-6. Opcionalmente, você pode executar o comando a seguir para preencher o banco de dados com dados fictícios:
-
-   ```bash
-   npm run sqlz -- db:seed:all
-   ```
-
-#### Opção: executar PostgreSQL com Docker
-
-Como alternativa ao PostgreSQL instalado diretamente no computador, você pode iniciar um contêiner Docker:
-
-```bash
-docker run --name conduit-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 -d postgres:16
-```
-
-Para parar e remover o contêiner posteriormente:
-
-```bash
-docker stop conduit-postgres
-docker rm conduit-postgres
-```
-
-Quando o contêiner estiver ativo, configure o PostgreSQL no arquivo `.env` do backend com os seguintes valores de exemplo:
+Escolha uma das opções abaixo. Em ambas, configure as credenciais em `backend/.env` (crie esse arquivo; ele não deve ser enviado ao Git):
 
 ```dotenv
+PORT=3001
+JWT_KEY=use-uma-chave-local
+
 DEV_DB_USERNAME=postgres
 DEV_DB_PASSWORD=postgres
 DEV_DB_NAME=database_development
 DEV_DB_HOSTNAME=127.0.0.1
 DEV_DB_DIALECT=postgres
-DEV_DB_LOGGING=true
-
-TEST_DB_USERNAME=postgres
-TEST_DB_PASSWORD=postgres
-TEST_DB_NAME=database_testing
-TEST_DB_HOSTNAME=127.0.0.1
-TEST_DB_DIALECT=postgres
-TEST_DB_LOGGING=true
+DEV_DB_LOGGING=false
 ```
 
-Em seguida, execute a criação e migração dos bancos normalmente:
+Altere usuário e senha para corresponderem à sua instalação do PostgreSQL. O usuário configurado precisa ter permissão para criar o banco de dados.
+
+#### Opção 1: PostgreSQL instalado no computador (sem Docker)
+
+1. Instale o PostgreSQL e inicie o serviço.
+2. Crie ou escolha um usuário com permissão para criar bancos de dados.
+3. Configure `backend/.env` com o usuário, a senha e o host desse PostgreSQL. Para uma instalação local, o host geralmente é `127.0.0.1`.
+4. Siga as etapas de [criação do banco e inicialização do projeto](#criar-o-banco-e-iniciar-o-projeto).
+
+#### Opção 2: PostgreSQL com Docker
+
+1. Instale e inicie o Docker Desktop (ou outro runtime compatível).
+2. Crie e inicie o contêiner PostgreSQL:
+
+   ```bash
+   docker run --name conduit-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 -d postgres:16
+   ```
+
+3. Use as credenciais correspondentes no arquivo `backend/.env` mostrado acima.
+4. Siga as etapas de [criação do banco e inicialização do projeto](#criar-o-banco-e-iniciar-o-projeto).
+
+O contêiner continua disponível após parar o Docker. Para pará-lo e iniciá-lo novamente:
+
+```bash
+docker stop conduit-postgres
+docker start conduit-postgres
+```
+
+> **Atenção:** não remova o contêiner se quiser preservar os dados locais do banco.
+
+#### Criar o banco e iniciar o projeto
+
+Execute os comandos abaixo na pasta raiz do repositório, depois de iniciar o PostgreSQL e configurar `backend/.env`:
 
 ```bash
 npm run sqlz -- db:create
 npm run sqlz -- db:migrate
+npm run dev
 ```
+
+O primeiro comando cria o banco de desenvolvimento, o segundo aplica as migrações e o terceiro inicia o frontend e o backend. O comando `npm run sqlz` executa o Sequelize CLI; use `npm run sqlz -- --help` para consultar outros comandos.
+
+Opcionalmente, carregue dados de exemplo:
+
+```bash
+npm run sqlz -- db:seed:all
+```
+
+Para executar o backend e o frontend separadamente, abra dois terminais na raiz do repositório e use `npm run dev -w backend` em um e `npm run dev -w frontend` no outro.
 
 ### Uso
 
 #### Servidor de desenvolvimento
 
-Para executar o projeto, siga estas etapas:
+Depois de concluir as etapas de [configuração do banco](#configuração-do-banco-de-dados), execute `npm run dev` na raiz do repositório. Com os servidores em execução:
 
-1. Na raiz do projeto, inicie o frontend e o backend juntos:
+- A página inicial estará disponível em [`http://localhost:3000/`](http://localhost:3000).
+- Os endpoints da API estarão disponíveis em [`http://localhost:3001/api`](http://localhost:3001/api).
 
-   ```bash
-   npm run dev
-   ```
-
-   Para iniciar cada parte separadamente, abra dois terminais na raiz do projeto:
-
-   - No primeiro terminal, inicie o backend:
-
-     ```bash
-     npm run dev -w backend
-     ```
-
-   - No segundo terminal, inicie o frontend:
-
-     ```bash
-     npm run dev -w frontend
-     ```
-
-2. Com os servidores em execução, abra um navegador e acesse:
-   - A página inicial estará disponível em [`http://localhost:3000/`](http://localhost:3000).
-   - Os endpoints da API estarão disponíveis em [`http://localhost:3001/api`](http://localhost:3001/api).
+Se a porta 3000 já estiver ocupada, o Vite selecionará outra porta disponível e exibirá o endereço no terminal. Mantenha livre a porta 3001 para a API.
 
 #### Executando os testes
 
